@@ -21,6 +21,9 @@ try {
         throw "git submodule update failed with exit code $LASTEXITCODE"
     }
 
+    if (-not [System.IO.Path]::IsPathRooted($VenvDir)) {
+        $VenvDir = Join-Path $PSScriptRoot $VenvDir
+    }
     $VenvDir = [System.IO.Path]::GetFullPath($VenvDir)
     # Read the Python major.minor version used by the shared tooling package.
     $PythonVersion = (Get-Content ".\LondonDataServices.DataPlatformTooling\PYTHON_VERSION" -Raw).Trim()
@@ -58,7 +61,7 @@ try {
     if ($LASTEXITCODE -ne 0) {
         throw "Upgrading pip failed with exit code $LASTEXITCODE"
     }
-    & $VenvPython -m pip install -e ".\LondonDataServices.DataPlatformTooling"
+    & $VenvPython -m pip install -e ".\LondonDataServices.DataPlatformTooling[dev]"
     if ($LASTEXITCODE -ne 0) {
         throw "Installing dbt-platform-tooling failed with exit code $LASTEXITCODE"
     }
