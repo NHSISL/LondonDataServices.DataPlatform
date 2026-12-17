@@ -53,8 +53,10 @@ cd LondonDataServices.DataPlatform
 . .\setup.ps1
 ```
 
-For an existing clone, the root setup initialises submodules as well. It refuses
-to update them when the platform or any submodule has uncommitted changes.
+For an existing clone, the root setup initialises submodules and updates them to
+the latest commit on each configured branch (or the remote default branch when
+none is configured). It refuses to update them when the platform or any
+submodule has uncommitted changes.
 Setup creates or reuses the root `.venv`, installs Tooling and its development
 extras in editable mode, and installs the shared hooks. See the [Tooling README](LondonDataServices.DataPlatformTooling/README.md)
 for prerequisites, Infisical installation and setup behavior.

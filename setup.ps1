@@ -26,7 +26,7 @@ try {
         }
     }
     else {
-        git submodule update --init --recursive
+        git submodule update --init --recursive --remote
         if ($LASTEXITCODE -ne 0) {
             throw "git submodule update failed with exit code $LASTEXITCODE"
         }
