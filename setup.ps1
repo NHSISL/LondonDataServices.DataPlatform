@@ -10,9 +10,16 @@ if ($MyInvocation.InvocationName -ne '.') {
 $ErrorActionPreference = "Stop"
 Push-Location $PSScriptRoot
 try {
-    $changes = git status --porcelain --untracked-files=all --ignore-submodules=none
+    $changes = git status --porcelain --untracked-files=all --ignore-submodules=all
     if ($LASTEXITCODE -ne 0) {
         throw "Checking for local changes failed with exit code $LASTEXITCODE"
+    }
+
+    if (-not $changes) {
+        $changes = git submodule foreach --quiet --recursive 'git status --porcelain --untracked-files=all --ignore-submodules=all'
+        if ($LASTEXITCODE -ne 0) {
+            throw "Checking submodule working trees for local changes failed with exit code $LASTEXITCODE"
+        }
     }
 
     if ($changes) {
