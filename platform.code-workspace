@@ -9,7 +9,7 @@
         { "name": "datamarts", "path": "LondonDataServices.DataMarts" }
     ],
     "settings": {
-        "python.defaultInterpreterPath": "${workspaceFolder:platform}/.venv/Scripts/python.exe",
+        "python.defaultInterpreterPath": "${workspaceFolder:platform}/.venv",
         "dbt.dbtIntegration": "core",
         "dbt.dbtMajorVersion": "v1",
         "dbt.formatOnSave": true,

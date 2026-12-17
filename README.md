@@ -50,7 +50,7 @@ submodules, then run setup from the platform root:
 ```powershell
 git clone --recurse-submodules https://github.com/NHSISL/LondonDataServices.DataPlatform.git
 cd LondonDataServices.DataPlatform
-.\setup.ps1
+. .\setup.ps1
 ```
 
 For an existing clone, the root setup initialises submodules as well. It refuses
