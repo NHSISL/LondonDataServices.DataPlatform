@@ -1,0 +1,48 @@
+name: Validate setup
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout platform with submodules
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Update submodules to latest tracked branch revisions
+        run: git submodule update --init --recursive --remote
+
+      - name: Read Python version from tooling submodule
+        id: pyver
+        shell: bash
+        run: echo "version=$(tr -d '[:space:]' < LondonDataServices.DataPlatformTooling/PYTHON_VERSION)" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ steps.pyver.outputs.version }}
+
+      - name: Run setup.ps1
+        shell: pwsh
+        run: . ./setup.ps1 -NoActivate
+
+      - name: Validate virtual environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected="${{ steps.pyver.outputs.version }}"
+          test -x .venv/bin/python
+          test -f .venv/bin/Activate.ps1
+          test -x .venv/bin/dbt
+          actual=$(.venv/bin/python -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')")
+          [ "$actual" = "$expected" ] || { echo "venv Python $actual != $expected"; exit 1; }
+          .venv/bin/dbt --version
