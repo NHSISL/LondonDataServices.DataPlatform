@@ -33,6 +33,9 @@ jobs:
 
       - name: Run setup.ps1
         shell: pwsh
+        env:
+          DBT_SNOWFLAKE_USER: setup_validation
+          DBT_DEV_SUFFIX: CI
         run: . ./setup.ps1 -NoActivate
 
       - name: Validate virtual environment
