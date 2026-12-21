@@ -13,10 +13,19 @@ jobs:
   setup:
     runs-on: ubuntu-latest
     steps:
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+
       - name: Checkout platform with submodules
         uses: actions/checkout@v7
         with:
           submodules: recursive
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: Update submodules to latest tracked branch revisions
         run: git submodule update --init --recursive --remote
