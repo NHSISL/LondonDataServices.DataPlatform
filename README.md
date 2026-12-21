@@ -134,3 +134,8 @@ This is a future architecture, not the current implementation: the existing
 root setup initialises all submodules, and existing GitHub workflows manage
 their own dependencies. Selective checkout, reusable templates, cross-repository
 access and pipeline version pinning remain to be designed and implemented.
+
+The existing workflows require the GitHub App client ID in the Actions variable
+`APP_CLIENT_ID` and its private key in the Actions secret `APP_PRIVATE_KEY`.
+The app must be installed with access to the platform and its submodules; the
+submodule bump workflow also needs permission to write contents and pull requests.
