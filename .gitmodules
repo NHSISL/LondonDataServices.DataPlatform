@@ -21,3 +21,4 @@
 [submodule "LondonDataServices.DataMarts"]
 	path = LondonDataServices.DataMarts
 	url = https://github.com/NHSISL/LondonDataServices.DataMarts.git
+	branch = main
