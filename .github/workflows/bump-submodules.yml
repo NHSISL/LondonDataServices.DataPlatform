@@ -1,0 +1,41 @@
+name: Bump submodules
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.OL_DE_CI_APP_CLIENT_ID }}
+          private-key: ${{ secrets.OL_DE_CI_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+
+      - name: Checkout platform with submodules
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          token: ${{ steps.app-token.outputs.token }}
+
+      - name: Update submodules to latest tracked branch revisions
+        run: git submodule update --init --recursive --remote
+
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          branch: automation/bump-submodules
+          commit-message: "chore: bump submodules to latest"
+          title: "chore: bump submodules to latest"
+          body: |
+            Automated weekly update of all submodules to the latest revision of their tracked branches.
+          delete-branch: true
